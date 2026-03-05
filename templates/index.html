@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Slots</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+<h2>Available Slots</h2>
+
+<table border="1">
+    <tr>
+        <th>Slot Time</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for slot in slots %}
+    <tr>
+        <td>{{ slot.slot_time }}</td>
+        <td>
+            {% if slot.status == 'booked' %}
+                <span class="booked">Booked</span>
+            {% else %}
+                Available
+            {% endif %}
+        </td>
+
+        <td>
+            {% if slot.status == 'available' %}
+                <a class="button" href="/book/{{slot.id}}">Book</a>
+            {% else %}
+                -
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/booked" class="link">View Booked Slots</a>
+
+</div>
+</body>
+</html>
